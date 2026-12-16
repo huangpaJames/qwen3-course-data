@@ -69,3 +69,8 @@
 
 - 四个脚本（`predict.py`、`sweep_cpu.py`、`summarize.py`、`test_c.py`）来自 A 发布的操作手册附录，由成员 C 在 WorkBuddy 协助下提取为文件、构建 llama-bench、核对 JSON 字段、采集环境与整理文档；所有性能数字均为本机实测，未人工修改。
 - 已按手册要求运行 `python -m unittest -v test_c`（3 个用例 OK）与算例 `predict_time(512,128,512,32)=5.0`、`predict_time(512,128,0,32)=None`。
+
+## 9. 脚本全链路演练（非正式，Q8）
+
+- 2026-12-16 23:05–23:17 在隔离沙箱 `D:\scratch\C-dryrun`，以官方 Q8 实跑 `python .\sweep_cpu.py 8 16`（插电、高性能、最佳性能模式）：退出码 0，约 720 s，写出 9 行与 `validation-*.csv`；`python .\summarize.py C` 保留 9 行并生成 `pred_ms`。
+- 演练证明脚本在真实 llama-bench JSON 下端到端可用；沙箱数值（含临时把 Q8 登记为 Q4_K_M 以触发查找）**不进入本报告与正式表**。正式数据仍以 B 的 `q4.gguf` + `results/B/models.csv` 为准。

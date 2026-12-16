@@ -51,3 +51,10 @@ pilot 模型: 官方 Qwen/Qwen3-1.7B-GGUF 的 Qwen3-1.7B-Q8_0.gguf
 python -m unittest -v test_c -> 3 个用例全部 OK（2026-12-16）
 predict_time(512,128,512,32) = 5.0；predict_time(512,128,0,32) = None
 交接方式: predict.py 在 llama.cpp 根目录（feat/cpu 提交 9382e7b1f），函数 predict_time(input_len, output_len, pp_tps, tg_tps)，返回秒，None 表示跳过
+
+--- 脚本全链路演练（2026-12-16 23:05–23:17，非正式，数值不引用） ---
+目的: 在 B 的 Q4 交付前，用真实 llama-bench + 官方 Q8 在隔离沙箱 D:\scratch\C-dryrun 跑通 sweep_cpu.py -> validation-*.csv -> summarize.py，不写入 D:\course-data 的正式表
+条件: 已插电、高性能方案、Windows 电源模式最佳性能；默认 8 线程；-ngl 0 -b 512 -ub 512 -r 5
+结果: 退出码 0，总耗时约 720 s；输出 9 行（C1 formal 5 行、C1 verify 2 行、C2 baseline/selected 各 1 行）与 validation-*.csv；summarize.py C 保留 9 行并生成 pred_ms 列
+观察: 以高配 Q8 而言，16 线程 PP 最快、4 线程 TG 最快且预计总耗时最短；C2 默认(8) 与推荐(4) 配对与误差计算均正常写出
+说明: 沙箱把官方 Q8 文件临时登记为 Q4_K_M 仅用于触发脚本查找，演练数据与正式 C1/C2 无关；正式结果待 B 的 q4.gguf 与 results/B/models.csv 后按同一命令采集
