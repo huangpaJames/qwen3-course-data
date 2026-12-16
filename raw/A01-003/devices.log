@@ -1,0 +1,10 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):
+  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+load_backend: loaded CUDA backend from E:\涓存椂\椤圭洰\qwen3-course\official-b13361-cu124\verified\ggml-cuda.dll
+load_backend: loaded RPC backend from E:\涓存椂\椤圭洰\qwen3-course\official-b13361-cu124\verified\ggml-rpc.dll
+load_backend: loaded CPU backend from E:\涓存椂\椤圭洰\qwen3-course\official-b13361-cu124\verified\ggml-cpu-alderlake.dll
+load_backend: loaded CUDA backend from E:\涓存椂\椤圭洰\qwen3-course\official-b13361-cu124\verified\ggml-cuda.dll
+load_backend: loaded RPC backend from E:\涓存椂\椤圭洰\qwen3-course\official-b13361-cu124\verified\ggml-rpc.dll
+load_backend: loaded CPU backend from E:\涓存椂\椤圭洰\qwen3-course\official-b13361-cu124\verified\ggml-cpu-alderlake.dll
+Available devices:
+  CUDA0: NVIDIA GeForce RTX 4060 Laptop GPU (8187 MiB, 7099 MiB free)

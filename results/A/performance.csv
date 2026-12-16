@@ -1,0 +1,4 @@
+run_id,phase,owner,device_id,experiment,role,model_sha256,quant,backend,threads,ngl,batch,ubatch,prompt_tokens,gen_tokens,reps,pp_tps,pp_sd,tg_tps,tg_sd,pg_ms,pg_sd_ms,vram_delta_mib,status
+A01-001,pilot,A,A01,A1,baseline,061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a,Q8_0,CPU,4,0,512,512,512,128,5,49.407259,1.692031,8.966501,0.713763,24376.06272,1711.741987,,ok
+A01-002,pilot,A,A01,A1,candidate,061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a,Q8_0,CUDA,,,,,512,128,5,,,,,,,,error
+A01-003,pilot,A,A01,A1,candidate,061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a,Q8_0,CUDA,4,99,512,512,512,128,5,10575.269966,1213.511106,119.65668,0.286796,1182.64132,45.351392,2249,ok
