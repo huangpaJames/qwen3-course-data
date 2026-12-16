@@ -1,0 +1,1 @@
+﻿.\build-cpu\bin\Release\llama-bench.exe -m ..\weights\Qwen3-1.7B-Q8_0.gguf -ngl 0 -b 512 -ub 512 -p 512 -n 128 -r 5 -o json

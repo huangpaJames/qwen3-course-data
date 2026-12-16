@@ -1,0 +1,52 @@
+﻿=== 成员 C 环境与运行条件记录（设备 C01） ===
+初次记录: 2026-12-16 20:44:36
+更新记录: 2026-12-16 21:28（补记供电与电源模式状态、脚本提交号、pilot 结论）
+
+--- 软件基线 ---
+llama.cpp 基线: b13361 (96ffc6887ffc1661383339799b5ec9133230cc09)，与团队 course 分支一致
+C 的代码分支: feat/cpu
+运行脚本提交: 9382e7b1f812650a6b8e54f447a884981a40d86f（Add CPU thread sweep, prediction and result checks）
+代码 PR: https://github.com/huangpaJames/llama.cpp/pull/1 （feat/cpu -> course，待合并）
+测速程序: llama-bench（b13361），Release 构建；--help 核对含 -t、-pg、-ub 与 -o json
+构建命令（llama.cpp 根目录）:
+  cmake -S . -B build-cpu -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DGGML_CUDA=OFF -DGGML_NATIVE=ON -DCMAKE_C_FLAGS="-D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00" -DCMAKE_CXX_FLAGS="-D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00"
+  cmake --build build-cpu --target llama-bench --parallel 8
+CMakeCache 核对: CMAKE_BUILD_TYPE=Release, CMAKE_GENERATOR=Ninja, CMAKE_C_COMPILER=gcc, GGML_CUDA=OFF, GGML_NATIVE=ON
+编译器: MSYS2 UCRT64 GCC 15.2.0（llama-bench --version 输出 built with GNU 15.2.0 for Windows AMD64）
+  说明: 本机 Visual Studio 2022 未安装“使用 C++ 的桌面开发”工作负载，改用 MSYS2 UCRT64 的 GCC 15.2 + Ninja 做 Release 构建
+CMake: 4.5.1；Ninja: 1.13.2
+Python: 3.12.0rc3（脚本仅用标准库）
+可执行文件: build-cpu/bin/Release/llama-bench.exe（复制自 build-cpu/bin/，同目录附 libgcc_s_seh-1.dll、libstdc++-6.dll、libgomp-1.dll、libwinpthread-1.dll）
+
+--- 硬件与系统 ---
+操作系统: Microsoft Windows 11 家庭版 中文版 10.0.26300
+处理器: AMD Ryzen 7 8840HS w/ Radeon 780M Graphics；物理核 8，逻辑线程 16
+内存: 16,398,209,024 字节（约 15.3 GiB）
+显卡: AMD Radeon(TM) Graphics（Radeon 780M 核显），驱动 32.0.22056.0
+  C 组只做 CPU 实验：llama-bench 固定 -ngl 0，构建时 GGML_CUDA=OFF
+目录布局: D:\llama.cpp（代码）、D:\course-data（资料）、D:\weights（本机模型，不入库）
+
+--- 测试环境规范与当前状态（2026-12-16 21:25 核对） ---
+供电: 未接通电源（电池 37%，PowerOnline=False）。正式 C1/C2 前必须插电并重新记录
+电源方案: 高性能（GUID 0df7addb-7662-4bb5-bc9b-2bd9b00f9a70，已由“平衡”切换）
+Windows 电源模式叠加: 当前 AC/DC 均为 961cc777-2547-4f9d-8174-7d86181b8a7a（Better Battery-life Overlay，偏向节能）
+  正式实验前需在“设置 > 系统 > 电源和电池 > 电源模式”调到“最佳性能”，并重新核对
+厂商性能模式: 未检测到 AMD Adrenalin 或品牌控制中心等厂商性能调节软件，仅通过 Windows 电源设置固定
+测试约定: 插电、固定性能模式、关闭高负载程序；每次只运行一个测试；每组 5 次重复（保留预热）；初始上下文深度 0；固定 -ngl 0 -b 512 -ub 512
+
+--- 模型 ---
+pilot 模型: 官方 Qwen/Qwen3-1.7B-GGUF 的 Qwen3-1.7B-Q8_0.gguf
+  大小 1,834,426,016 字节；SHA256 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a（与官方仓库公布值一致）
+  用途: 仅流程调试（pilot），不进入正式性能表
+正式模型: 等待 B 交付 q4.gguf 与 results/B/models.csv（其中 Q4_K_M 行须唯一），SHA256 与清单核对一致后才开始 C1/C2
+
+--- pilot 试跑（仅验证流程与 JSON 字段，不引用为正式结果） ---
+原始目录: raw/C01-pilot-20261216-211023（command.txt、bench.json、stderr.log）
+命令: .\build-cpu\bin\Release\llama-bench.exe -m ..\weights\Qwen3-1.7B-Q8_0.gguf -ngl 0 -b 512 -ub 512 -p 512 -n 128 -r 5 -o json
+结果: 默认线程 8（JSON n_threads=8）；PP512 avg_ts=168.919 tok/s（sd 9.646）；TG128 avg_ts=10.531 tok/s（sd 0.152）；各 5 个样本，退出码 0
+限制: 该次运行未插电，且 Windows 电源模式为节能叠加，只证明流程、字段和脚本可用，不能作为正式数据
+
+--- 单元测试与函数交接 ---
+python -m unittest -v test_c -> 3 个用例全部 OK（2026-12-16）
+predict_time(512,128,512,32) = 5.0；predict_time(512,128,0,32) = None
+交接方式: predict.py 在 llama.cpp 根目录（feat/cpu 提交 9382e7b1f），函数 predict_time(input_len, output_len, pp_tps, tg_tps)，返回秒，None 表示跳过

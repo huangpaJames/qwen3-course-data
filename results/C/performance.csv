@@ -1,0 +1,1 @@
+run_id,phase,owner,device_id,experiment,role,model_sha256,quant,backend,threads,ngl,batch,ubatch,prompt_tokens,gen_tokens,reps,pp_tps,pp_sd,tg_tps,tg_sd,pg_ms,pg_sd_ms,vram_delta_mib,status
