@@ -1,0 +1,42 @@
+{
+  "phase": "pilot",
+  "model": "Qwen3-1.7B-Q8_0.gguf",
+  "requested": [
+    14,
+    99
+  ],
+  "runs": [
+    {
+      "run_id": "A01-004",
+      "requested_ngl": 14,
+      "evidence": "raw/A01-004",
+      "status": "ok",
+      "actual_layers": "14/29",
+      "pp_tps": 2856.052068,
+      "tg_tps": 24.884238,
+      "pg_ms": 5133.22924,
+      "vram_delta_mib": 1464.0
+    },
+    {
+      "run_id": "A01-005",
+      "requested_ngl": 99,
+      "evidence": "raw/A01-005",
+      "status": "ok",
+      "actual_layers": "29/29",
+      "pp_tps": 9743.203152,
+      "tg_tps": 119.16735,
+      "pg_ms": 1150.3435,
+      "vram_delta_mib": 2248.0
+    }
+  ],
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13361",
+  "kind": "official prebuilt Windows x64 CUDA 12.4",
+  "sha256": {
+    "official-b13361-cu124/verified/llama-bench.exe": "8b0e0b4debaafc661c1a8d83bf0b5e32c59222771b2689c4771979280d207c3b",
+    "official-b13361-cu124/verified/ggml-cuda.dll": "14a388f912fce45a371191ea64047f6bf8fe62c46e9a3fde9cb6bffa9652796d",
+    "official-b13361-cu124/verified/cudart64_12.dll": "d28e42265da7462162a54da6b7a99ea4fa2caf8139d862bb500db875d0b32dfc",
+    "official-b13361-cu124/verified/cublas64_12.dll": "e40202fe4223c1cd2d2dce7beec59e1ed61c7801bd827309183be9b50e358f4c",
+    "official-b13361-cu124/verified/cublasLt64_12.dll": "2a896460bef60ed57ef32b0875812f355a6984e671d638bb632f5e8c1d7a831f"
+  },
+  "devices": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):\r\n  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB\r\nload_backend: loaded CUDA backend from E:\\\u4e34\u65f6\\\u9879\u76ee\\qwen3-course\\official-b13361-cu124\\verified\\ggml-cuda.dll\r\nload_backend: loaded RPC backend from E:\\\u4e34\u65f6\\\u9879\u76ee\\qwen3-course\\official-b13361-cu124\\verified\\ggml-rpc.dll\r\nload_backend: loaded CPU backend from E:\\\u4e34\u65f6\\\u9879\u76ee\\qwen3-course\\official-b13361-cu124\\verified\\ggml-cpu-alderlake.dll\r\nload_backend: loaded CUDA backend from E:\\\u4e34\u65f6\\\u9879\u76ee\\qwen3-course\\official-b13361-cu124\\verified\\ggml-cuda.dll\r\nload_backend: loaded RPC backend from E:\\\u4e34\u65f6\\\u9879\u76ee\\qwen3-course\\official-b13361-cu124\\verified\\ggml-rpc.dll\r\nload_backend: loaded CPU backend from E:\\\u4e34\u65f6\\\u9879\u76ee\\qwen3-course\\official-b13361-cu124\\verified\\ggml-cpu-alderlake.dll\r\nAvailable devices:\r\n  CUDA0: NVIDIA GeForce RTX 4060 Laptop GPU (8187 MiB, 7099 MiB free)\r\n"
+}
