@@ -1,0 +1,1 @@
+﻿D:\venv-b\Scripts\python.exe convert_hf_to_gguf.py D:\weights\hf --outtype f16 --outfile D:\weights\f16.gguf

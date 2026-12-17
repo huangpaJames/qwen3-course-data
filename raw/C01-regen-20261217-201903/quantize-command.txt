@@ -1,0 +1,1 @@
+﻿"D:\llama.cpp\build-cpu\bin\Release\llama-quantize.exe" D:\weights\f16.gguf D:\weights\q4.gguf Q4_K_M

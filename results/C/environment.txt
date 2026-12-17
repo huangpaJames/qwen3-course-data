@@ -1,0 +1,93 @@
+﻿=== 成员 C 环境与运行条件记录（设备 C01） ===
+初次记录: 2026-12-16 20:44:36
+更新记录: 2026-12-16 21:28（补记供电与电源模式状态、脚本提交号、pilot 结论）
+更新记录: 2026-12-16 23:04（用户已插电并调为最佳性能；复核并重新固定高性能电源方案）
+
+--- 软件基线 ---
+llama.cpp 基线: b13361 (96ffc6887ffc1661383339799b5ec9133230cc09)，与团队 course 分支一致
+C 的代码分支: feat/cpu
+运行脚本提交: 9382e7b1f812650a6b8e54f447a884981a40d86f（Add CPU thread sweep, prediction and result checks）
+代码 PR: https://github.com/huangpaJames/llama.cpp/pull/1 （feat/cpu -> course，待合并）
+测速程序: llama-bench（b13361），Release 构建；--help 核对含 -t、-pg、-ub 与 -o json
+构建命令（llama.cpp 根目录）:
+  cmake -S . -B build-cpu -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DGGML_CUDA=OFF -DGGML_NATIVE=ON -DCMAKE_C_FLAGS="-D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00" -DCMAKE_CXX_FLAGS="-D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00"
+  cmake --build build-cpu --target llama-bench --parallel 8
+CMakeCache 核对: CMAKE_BUILD_TYPE=Release, CMAKE_GENERATOR=Ninja, CMAKE_C_COMPILER=gcc, GGML_CUDA=OFF, GGML_NATIVE=ON
+编译器: MSYS2 UCRT64 GCC 15.2.0（llama-bench --version 输出 built with GNU 15.2.0 for Windows AMD64）
+  说明: 本机 Visual Studio 2022 未安装“使用 C++ 的桌面开发”工作负载，改用 MSYS2 UCRT64 的 GCC 15.2 + Ninja 做 Release 构建
+CMake: 4.5.1；Ninja: 1.13.2
+Python: 3.12.0rc3（脚本仅用标准库）
+可执行文件: build-cpu/bin/Release/llama-bench.exe（复制自 build-cpu/bin/，同目录附 libgcc_s_seh-1.dll、libstdc++-6.dll、libgomp-1.dll、libwinpthread-1.dll）
+
+--- 硬件与系统 ---
+操作系统: Microsoft Windows 11 家庭版 中文版 10.0.26300
+处理器: AMD Ryzen 7 8840HS w/ Radeon 780M Graphics；物理核 8，逻辑线程 16
+内存: 16,398,209,024 字节（约 15.3 GiB）
+显卡: AMD Radeon(TM) Graphics（Radeon 780M 核显），驱动 32.0.22056.0
+  C 组只做 CPU 实验：llama-bench 固定 -ngl 0，构建时 GGML_CUDA=OFF
+目录布局: D:\llama.cpp（代码）、D:\course-data（资料）、D:\weights（本机模型，不入库）
+
+--- 测试环境规范与当前状态（2026-12-16 23:04 复核：已满足正式测试条件） ---
+供电: 已接通电源（PowerOnline=True，Charging=True，电池 44%）
+电源方案: 高性能（GUID 0df7addb-7662-4bb5-bc9b-2bd9b00f9a70）
+Windows 电源模式叠加: AC/DC 均为 ded574b5-45a0-4f42-8737-46345c09c238（Max Performance Overlay，最佳性能）
+说明: 21:25 时为未插电且节能叠加（961cc777）；之后由用户接通电源并在“设置 > 系统 > 电源和电池 > 电源模式”调到“最佳性能”。调整滑块时系统把活动方案切回“平衡”，23:04 已重新设回“高性能”并复核叠加仍为最佳性能
+厂商性能模式: 未检测到 AMD Adrenalin 或品牌控制中心等厂商性能调节软件，仅通过 Windows 电源设置固定
+测试约定: 插电、固定性能模式、关闭高负载程序；每次只运行一个测试；每组 5 次重复（保留预热）；初始上下文深度 0；固定 -ngl 0 -b 512 -ub 512
+
+--- 模型 ---
+pilot 模型: 官方 Qwen/Qwen3-1.7B-GGUF 的 Qwen3-1.7B-Q8_0.gguf
+  大小 1,834,426,016 字节；SHA256 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a（与官方仓库公布值一致）
+  用途: 仅流程调试（pilot），不进入正式性能表
+正式模型（说明）: 截至 2026-12-17 20:15 检查，B 的 feat/quant（PR #2）只包含脚本/说明，没有 q4.gguf 文件，资料库中也无 results/B/models.csv（results/B 目录不存在）
+  因此 C 按 B 的 README-B.md 与 prepare_model.ps1 的固定流程在本机重建 Q4_K_M，用于推进 C1/C2；本地临时清单放 results/B/models.csv（未提交，非 B 的交付物）
+  重建源: 官方 Qwen/Qwen3-1.7B，revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e；从官方 ModelScope 镜像下载全部 9 个文件并逐个用 API 公布的 SHA256 校验通过（两份 safetensors 的 SHA256 与 HF 仓库 lfs oid 逐字一致）
+  流程与日志: raw/C01-regen-20261217-201903（convert-command.txt、convert.log、quantize-command.txt、quantize.log、sha256.txt、models.regen-C-local.csv）
+  F16: D:\weights\f16.gguf，4,069,679,008 字节，SHA256 ad4809418de4794408937852adda7ae284d569c87ae5df1a4836aa63cb88b419
+  Q4_K_M: D:\weights\q4.gguf，1,282,444,928 字节（1223.034790 MiB），SHA256 02bbad2b0e0841fdec6af84d55bc96f76ea1bd567e907eb619b2717836c01a40
+  使用工具: D:\venv-b（Python 3.12，requirements-convert_hf_to_gguf.txt + tokenizers + huggingface_hub）；llama-quantize.exe（b13361，与 llama-bench 同一次 Ninja/MinGW Release 构建）
+  重要: B 正式交付后须用 B 的 results/B/models.csv 核对 Q4_K_M 行的 model_sha256 是否与本机 02bbad2b… 一致；如不一致，本轮 C1/C2 须用 B 的文件重跑，不手工改清单
+
+--- pilot 试跑（仅验证流程与 JSON 字段，不引用为正式结果） ---
+原始目录: raw/C01-pilot-20261216-211023（command.txt、bench.json、stderr.log）
+命令: .\build-cpu\bin\Release\llama-bench.exe -m ..\weights\Qwen3-1.7B-Q8_0.gguf -ngl 0 -b 512 -ub 512 -p 512 -n 128 -r 5 -o json
+结果: 默认线程 8（JSON n_threads=8）；PP512 avg_ts=168.919 tok/s（sd 9.646）；TG128 avg_ts=10.531 tok/s（sd 0.152）；各 5 个样本，退出码 0
+限制: 该次运行未插电，且 Windows 电源模式为节能叠加，只证明流程、字段和脚本可用，不能作为正式数据
+
+--- 单元测试与函数交接 ---
+python -m unittest -v test_c -> 3 个用例全部 OK（2026-12-16）
+predict_time(512,128,512,32) = 5.0；predict_time(512,128,0,32) = None
+交接方式: predict.py 在 llama.cpp 根目录（feat/cpu 提交 9382e7b1f），函数 predict_time(input_len, output_len, pp_tps, tg_tps)，返回秒，None 表示跳过
+
+--- 脚本全链路演练（2026-12-16 23:05–23:17，非正式，数值不引用） ---
+目的: 在 B 的 Q4 交付前，用真实 llama-bench + 官方 Q8 在隔离沙箱 D:\scratch\C-dryrun 跑通 sweep_cpu.py -> validation-*.csv -> summarize.py，不写入 D:\course-data 的正式表
+条件: 已插电、高性能方案、Windows 电源模式最佳性能；默认 8 线程；-ngl 0 -b 512 -ub 512 -r 5
+结果: 退出码 0，总耗时约 720 s；输出 9 行（C1 formal 5 行、C1 verify 2 行、C2 baseline/selected 各 1 行）与 validation-*.csv；summarize.py C 保留 9 行并生成 pred_ms 列
+观察: 以高配 Q8 而言，16 线程 PP 最快、4 线程 TG 最快且预计总耗时最短；C2 默认(8) 与推荐(4) 配对与误差计算均正常写出
+说明: 沙箱把官方 Q8 文件临时登记为 Q4_K_M 仅用于触发脚本查找，演练数据与正式 C1/C2 无关；正式结果待 B 的 q4.gguf 与 results/B/models.csv 后按同一命令采集
+
+--- 正式 C1/C2 运行记录（2026-12-17） ---
+开始时间: 2026-12-17 20:20:37；结束约 20:29:46；总耗时 549.7 s；sweep 退出码 0
+运行前复核: PowerOnline=True、Charging=True（98%）；电源方案 高性能 0df7addb-7662-4bb5-bc9b-2bd9b00f9a70；Windows 电源模式叠加 AC/DC 均为 ded574b5-45a0-4f42-8737-46345c09c238（最佳性能）
+后台程序说明: QQ、微信、WorkBuddy（本助手宿主）保持打开，未运行游戏/下载/编译；与 pilot 及演练相同的桌面占用水平，未主动干预
+执行命令（D:\llama.cpp）: python .\sweep_cpu.py 8 16
+  依据物理核 8、逻辑线程 16；脚本先跑默认组（不传 -t，JSON n_threads=8），再跑 1/2/4/16；随后对 PP 最快 16 线程、TG 最快 2 线程各做一次分段复测（verify）；最后对默认(8)与预计最快(4)做 PG512,128 连续实测
+原始目录与日志: raw/C01-C1-*（7 个）、raw/C01-C2-*（2 个）、raw/C01-C1C2-run.log；每目录含 command.txt、bench.json、stderr.log、meta.json
+正式表: results/C/performance.csv 共 9 行（C1 formal 5 行 + C1 verify 2 行 + C2 verify 2 行），status 全部 ok，model_sha256 均为 02bbad2b…1a40
+C1 5 线程档（formal，均值±标准差，5 次）:
+  default(=8): PP 278.151782±8.480358 tok/s，TG 16.299503±0.268160 tok/s，预计 9.6937 s
+  1: PP 62.512992±2.356161，TG 22.332011±1.334338，预计 13.9220 s
+  2: PP 124.935471±2.369312，TG 22.438210±0.370356，预计 9.8027 s
+  4: PP 183.674949±2.775316，TG 21.766686±0.365018，预计 8.6681 s（预计最快）
+  16: PP 293.137963±3.678637，TG 10.601347±0.099140，预计 13.8206 s
+C1 分段复测（verify，不与 formal 合并平均）:
+  2 线程: PP 120.221422，TG 21.640206
+  16 线程: PP 302.194734，TG 10.230957
+C2 连续实测（PG 512,128，verify，5 次）:
+  baseline（默认 8 线程）: 10628.74252±156.715167 ms，对应 source C01-C1-20261217-202037-911612
+  selected（推荐 4 线程）: 9328.72662±140.41997 ms，对应 source C01-C1-20261217-202345-888603
+验证表: results/C/validation-C01-C1-20261217-202037-911612.csv
+  baseline 预测 9693.7219 ms，绝对百分比误差 8.797%；selected 预测 8668.0791 ms，误差 7.082%
+  PG 加速比 = 10628.74252 / 9328.72662 = 1.1394（默认 8 线程 → 推荐 4 线程，整题耗时下降 12.2%）
+汇总: python .\summarize.py C 保留 9 行，写出 results/C/summary.csv
+  说明: 当前 A 仅有 pilot 行（results/A/performance.csv 全为 A01-001..005 pilot），B 未提交 performance.csv，故未执行 summarize.py A B C，也未完成 recheck-A.md 的配对复算（原因见 results/C/recheck-A.md）
