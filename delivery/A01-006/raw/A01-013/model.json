@@ -1,0 +1,7 @@
+{
+  "quant": "Q8_0",
+  "filename": "q8.gguf",
+  "model_sha256": "75c80d89efa5f432166f51228e1d6854377de30a86032e1842b284becf8d4932",
+  "size_mib": "2064.747681",
+  "source_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}

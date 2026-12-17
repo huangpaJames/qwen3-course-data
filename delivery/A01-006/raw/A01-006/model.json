@@ -1,0 +1,7 @@
+{
+  "quant": "Q4_K_M",
+  "filename": "q4.gguf",
+  "model_sha256": "02bbad2b0e0841fdec6af84d55bc96f76ea1bd567e907eb619b2717836c01a40",
+  "size_mib": "1223.034790",
+  "source_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}
