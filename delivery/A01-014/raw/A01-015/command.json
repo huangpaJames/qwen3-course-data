@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "official-b13361-cu124\\verified\\llama-perplexity.exe",
+    "-m",
+    "m3-local\\weights\\q8.gguf",
+    "-f",
+    "m4-a\\inputs\\eval.txt",
+    "-c",
+    "512",
+    "-ngl",
+    "99"
+  ],
+  "model_sha256": "75c80d89efa5f432166f51228e1d6854377de30a86032e1842b284becf8d4932",
+  "eval_sha256": "5f40e43adeff335eb46e02f48ac51c46069a80674193df6ff07db9e975522d54",
+  "device": "name, driver_version\nNVIDIA GeForce RTX 4060 Laptop GPU, 566.07\n"
+}

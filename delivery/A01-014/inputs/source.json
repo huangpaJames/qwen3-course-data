@@ -1,0 +1,17 @@
+{
+  "owner": "A 方补测，替代语料待组内认可，非团队自写",
+  "title": "中华人民共和国民法典",
+  "version": "2020-05-28 第十三届全国人民代表大会第三次会议通过",
+  "source": "https://www.spp.gov.cn/spp/zdgz/202006/t20200602_463886.shtml",
+  "rights": "中华人民共和国著作权法第五条第一项，法律不适用该法。仅取法律正文。",
+  "rule": "第一条至第二百条，含其间标题。HTML p[143:538] 逐段 get_text().strip()，LF 分隔，结尾 LF，UTF-8 无 BOM。",
+  "source_sha256": "baf60cd0e4f3e3ffc2ca6533731fc8faa246db0b47b694ef00fa0053cf56b462",
+  "eval_sha256": "5f40e43adeff335eb46e02f48ac51c46069a80674193df6ff07db9e975522d54",
+  "manifest_sha256": "087d78e342730d16a11cd932417e2f3973045da92e9116a0925f21ed3e810905",
+  "exe_sha256": "9b210c228482a221a33870cd9051094db577de80a69a617b4f99410cc1ca98c0",
+  "order": [
+    "F16",
+    "Q8_0",
+    "Q4_K_M"
+  ]
+}

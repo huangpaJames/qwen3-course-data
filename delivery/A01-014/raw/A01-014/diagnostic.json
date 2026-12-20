@@ -1,0 +1,22 @@
+{
+  "tokenize": [
+    "official-b13361-cu124\\verified\\llama-tokenize.exe",
+    "-m",
+    "m3-local\\weights\\f16.gguf",
+    "-f",
+    "m4-a\\inputs\\eval.txt",
+    "--ids"
+  ],
+  "verbose": [
+    "official-b13361-cu124\\verified\\llama-perplexity.exe",
+    "-m",
+    "m3-local\\weights\\f16.gguf",
+    "-f",
+    "m4-a\\inputs\\eval.txt",
+    "-c",
+    "512",
+    "-ngl",
+    "99",
+    "-v"
+  ]
+}

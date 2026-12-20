@@ -1,0 +1,7 @@
+{
+  "quant": "F16",
+  "filename": "f16.gguf",
+  "model_sha256": "ad4809418de4794408937852adda7ae284d569c87ae5df1a4836aa63cb88b419",
+  "size_mib": "3881.148346",
+  "source_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+}

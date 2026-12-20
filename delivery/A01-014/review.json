@@ -1,0 +1,30 @@
+{
+  "eval_sha256": "5f40e43adeff335eb46e02f48ac51c46069a80674193df6ff07db9e975522d54",
+  "runs": {
+    "A01-014": {
+      "phase": "formal",
+      "tokens": 9312,
+      "blocks": 18,
+      "backend": "CUDA",
+      "log": "ppl.log",
+      "log_sha256": "6a485da85b03c4ab16c1343c89cfe30d8ced2da7853b58d4206bf4bf1583edf6"
+    },
+    "A01-015": {
+      "phase": "formal",
+      "tokens": 9312,
+      "blocks": 18,
+      "backend": "CUDA",
+      "log": "ppl.log",
+      "log_sha256": "699c0b3b6813a7ee1b5805c5d27266c47d9136f60c1bcca783028ec58722589c"
+    },
+    "A01-016": {
+      "phase": "formal",
+      "tokens": 9312,
+      "blocks": 18,
+      "backend": "CUDA",
+      "log": "ppl.log",
+      "log_sha256": "f915d2627b63a54b89d8939f978c24a05e5f4fbd26aef48754ddd6cd01562a28"
+    }
+  },
+  "quality_sha256": "f7fd833d16274f6252f3a76828c1f2e89e1cea9f94a11d64e7cfff1c6ef9bfcf"
+}

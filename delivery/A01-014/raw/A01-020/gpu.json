@@ -1,0 +1,36 @@
+{
+  "command": [
+    "nvidia-smi",
+    "-i",
+    "0",
+    "--query-gpu=timestamp,uuid,name,driver_version,memory.used,memory.total,utilization.gpu,temperature.gpu,power.draw,pstate",
+    "--format=csv,noheader,nounits",
+    "-lms",
+    "200"
+  ],
+  "fields": [
+    "timestamp",
+    "uuid",
+    "name",
+    "driver_version",
+    "memory.used",
+    "memory.total",
+    "utilization.gpu",
+    "temperature.gpu",
+    "power.draw",
+    "pstate"
+  ],
+  "interval_ms": 200,
+  "idle_seconds": 5,
+  "idle_count": 16,
+  "uuid": "GPU-085b0fca-d5ac-7936-d48b-546f7f459928",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "driver": "566.07",
+  "active_count": 48,
+  "idle_mean_mib": 0.0,
+  "peak_mib": 1557.0,
+  "delta_mib": 1557.0,
+  "peak_util_pct": 99.0,
+  "peak_temperature_c": 77.0,
+  "peak_power_w": 94.65
+}
