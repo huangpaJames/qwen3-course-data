@@ -1,0 +1,16 @@
+[
+  "official-b13361-cu124\\verified\\llama-bench.exe",
+  "-m",
+  "m3-local\\weights\\q4.gguf",
+  "-p",
+  "0",
+  "-n",
+  "0",
+  "-pg",
+  "512,128",
+  "-r",
+  "1",
+  "-o",
+  "json",
+  "-v"
+]
