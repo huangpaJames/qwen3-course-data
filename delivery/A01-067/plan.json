@@ -1,0 +1,97 @@
+{
+  "context": {
+    "device": "A01",
+    "version": "b13361",
+    "sources": {
+      "course": "96ffc6887ffc1661383339799b5ec9133230cc09",
+      "runner": "f3e3d2d65792ee93e1f3c93154eb06968e7778bf",
+      "quant": "aea5ed464612be558a18d827cbe7b6340f413701",
+      "cpu": "9382e7b1f812650a6b8e54f447a884981a40d86f",
+      "models": "c819694ab577084dbc91deef6d8edb8838e9a057",
+      "data": "bcc5feb77278213476ba21035a5b476dd83409ac"
+    },
+    "manifest_sha256": "087d78e342730d16a11cd932417e2f3973045da92e9116a0925f21ed3e810905",
+    "model_sha256": "75c80d89efa5f432166f51228e1d6854377de30a86032e1842b284becf8d4932",
+    "text_sha256": "5f40e43adeff335eb46e02f48ac51c46069a80674193df6ff07db9e975522d54",
+    "quality": "A supplement Civil Code, pending team acceptance",
+    "change_pct": 0.9492547906316373,
+    "strict_budget_mib": null,
+    "max_ppl_pct": 5,
+    "pg": [
+      64,
+      8
+    ],
+    "reps": 5,
+    "binary_sha256": {
+      "ggml-base.dll": "422b430baaaa4fe376091a0a7b5ea039cb9f24315da09a7204fa156f263b2535",
+      "ggml-cpu.dll": "fd1d35366fd6f580dd749686cb22223400f830e2f6a2af8c3472c0ba724139e7",
+      "ggml.dll": "61653b05f87bcae12195d1005020fb3ec5bc9a280cb32ae1f5d1a44eae43cf64",
+      "llama-bench-impl.dll": "6db00f079326cc3c202362b89e156c3204f3116af8d42dc44b254e152551e560",
+      "llama-bench.exe": "4ad132617fd85c2c942310e2052bc776a985367809be5d5896966e8625aae384",
+      "llama-common.dll": "c02c1efc996042dec7c10e536d62101f329a7ac3e7916d00a877c3959da0c3f8",
+      "llama.dll": "96c86758daa3e0ef3e7965d73b9741801e11ac1387a06c5c8a9bcbaae74d89b9"
+    },
+    "backend": "CPU",
+    "package": "0857731dbfd7c1019e8317ea7609d252225720e31dba93193c6f2974103cd8e4",
+    "cwd": "m3-local/weights",
+    "phase": "pilot",
+    "cpu_quality_verified": false,
+    "argv": {
+      "default": [
+        "build-m1-host/bin/llama-bench.exe",
+        "-m",
+        "q8.gguf",
+        "-p",
+        "64",
+        "-n",
+        "8",
+        "-pg",
+        "64,8",
+        "-r",
+        "5",
+        "-o",
+        "json"
+      ],
+      "threads4": [
+        "build-m1-host/bin/llama-bench.exe",
+        "-m",
+        "q8.gguf",
+        "-p",
+        "64",
+        "-n",
+        "8",
+        "-pg",
+        "64,8",
+        "-r",
+        "5",
+        "-o",
+        "json",
+        "-t",
+        "4"
+      ]
+    },
+    "host": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+      "logical": 20,
+      "ram_mib": 16003,
+      "system": "Windows"
+    },
+    "power": {
+      "ac": true,
+      "scheme": "Performance"
+    },
+    "rule": "ratio>=1.01 and 4/5 independent wins",
+    "warmup": "llama-bench built-in per invocation",
+    "script_sha256": "6a974c04fb84602bf1eaf1725871d89d2c78d040fc44386107ef5b7037abcf50"
+  },
+  "ids": [
+    "A01-067",
+    "A01-068"
+  ],
+  "order": [
+    "default",
+    "threads4"
+  ],
+  "mode": "calibrate",
+  "parent_sha256": null
+}

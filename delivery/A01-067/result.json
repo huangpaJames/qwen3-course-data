@@ -1,0 +1,77 @@
+{
+  "choice": "default",
+  "reason": "ratio below 1.01",
+  "rows": [
+    {
+      "id": "A01-067",
+      "config": "default",
+      "ms": 1122.7979,
+      "samples": [
+        1169.765,
+        1149.4043,
+        1114.7062,
+        1089.609,
+        1090.505
+      ],
+      "params": {
+        "n_threads": 14,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_gpu_layers": -1,
+        "flash_attn": -1
+      },
+      "sd": 35.78972997201851,
+      "mib": null,
+      "backend": "CPU",
+      "pp_tps": 112.767553,
+      "tg_tps": 15.160347,
+      "predicted_ms": 1095.2315466013783,
+      "ape_pct": 2.4551482861360663
+    },
+    {
+      "id": "A01-068",
+      "config": "threads4",
+      "ms": 1151.67202,
+      "samples": [
+        1162.8658,
+        1137.4556,
+        1162.0467,
+        1139.6195,
+        1156.3725
+      ],
+      "params": {
+        "n_threads": 4,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_gpu_layers": -1,
+        "flash_attn": -1
+      },
+      "sd": 12.27190942750966,
+      "mib": null,
+      "backend": "CPU",
+      "pp_tps": 100.555297,
+      "tg_tps": 16.565957,
+      "predicted_ms": 1119.3837960014057,
+      "ape_pct": 2.8035954193446733
+    }
+  ],
+  "paired": false,
+  "cwd": "m3-local/weights",
+  "argv": [
+    "build-m1-host/bin/llama-bench.exe",
+    "-m",
+    "q8.gguf",
+    "-p",
+    "64",
+    "-n",
+    "8",
+    "-pg",
+    "64,8",
+    "-r",
+    "5",
+    "-o",
+    "json"
+  ],
+  "quality": "A supplement Civil Code, pending team acceptance",
+  "plan_sha256": "4d2bb3f7cdd83363d2d1b5bc409ab384eff54d0dc586aaacde4d2910cb557096"
+}

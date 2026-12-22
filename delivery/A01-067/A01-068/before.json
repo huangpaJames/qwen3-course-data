@@ -1,0 +1,12 @@
+{
+  "power": {
+    "ac": true,
+    "scheme": "Performance"
+  },
+  "load_pct": [
+    5.0,
+    4.6,
+    5.0
+  ],
+  "available_mib": 4490
+}
