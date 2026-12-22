@@ -14,8 +14,8 @@
 - [Qwen/Qwen3-1.7B 固定 revision](https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e)，Apache-2.0（版本页面核验）。F16 转换和 GGUF 量化按 [B 的脚本及说明](https://github.com/huangpaJames/llama.cpp/blob/course/README-B.md)，课程 b13361。
 - [最终三档权重清单](delivery/A01-014/models.csv) 与 [B A006 清单](https://github.com/huangpaJames/qwen3-course-data/blob/data/b/delivery/B01-20261220-A006/performance/results/B/models.csv) 匹配；C 的 Q4 与该清单同 SHA256。三档权重不随代码库上传。旧 B 批次模型不同，仅保存历史。
 - M1 早期试跑另用 [Qwen 官方 ModelScope Q8 GGUF](https://modelscope.cn/models/Qwen/Qwen3-1.7B-GGUF/resolve/master/Qwen3-1.7B-Q8_0.gguf)，SHA256 `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a`；仅 pilot，区别于上述统一权重。
-- A 方质量补测：最高人民检察院网站刊载 [《中华人民共和国民法典》](https://www.spp.gov.cn/spp/zdgz/202006/t20200602_463886.shtml) 第一至二百条，2020 年 5 月 28 日通过，保留法律正文，非原约定团队自写语料。权利依据：[《中华人民共和国著作权法》第五条](https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf#page=2) 法律正文不属于该法适用范围。原文来源与选段规则、文本 SHA256、程序 SHA256 见 [source.json](delivery/A01-014/inputs/source.json)，本次版本以冻结原文为准，尚待组内认可。报告不得将其 PPL 外推为普遍问答正确率。
-- B 历史质量输入与 AI pilot 见相应资料分支，不能当成正式团队质量评测。需团队批准的语料、版本/许可、相同 token 序列与三档原始 PPL 日志。
+- A 方质量补测：最高人民检察院网站刊载 [《中华人民共和国民法典》](https://www.spp.gov.cn/spp/zdgz/202006/t20200602_463886.shtml) 第一至二百条，2020 年 5 月 28 日通过，保留法律正文，非原约定团队自写语料。权利依据：[《中华人民共和国著作权法》第五条](https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf#page=2) 法律正文不属于该法适用范围。原文来源与选段规则、文本 SHA256、程序 SHA256 见 [source.json](delivery/A01-014/inputs/source.json)，本次版本以冻结原文为准，2026-12-22 组内确认采用该样本作为课程正式质量评测；[认可记录](docs/质量评测验收.md)。报告不得将其 PPL 外推为普遍问答正确率。
+- B 历史质量输入与 AI pilot 见相应资料分支，不能当成正式质量结果。当前选择的是上述 A 方已补测、组内已认可的冻结样本；不改写 B 的历史交付。
 
 ## 其他材料及限制
 
