@@ -1,0 +1,14 @@
+2026-12-22T05:41:39.007464+00:00 {'id': 'probe', 'prompt': 512, 'config': 'default', 'mean': 1155.8309, 'sd': None, 'delta': 2249.0, 'samples': [1155.8309]}
+033 blocked before launch by first idle sample 38%, remaining 21 zero. Saved prelaunch-033. Add 3s cooldown before idle check.
+033 second idle check NVIDIA Unknown Error before launch. Use continuous utilization monitor across scans.
+2026-12-22T05:42:48.632487+00:00 {'id': 'A01-033', 'prompt': 512, 'config': 'default', 'mean': 1148.47306, 'sd': 15.877284611292938, 'delta': 2249.0, 'samples': [1176.4585, 1137.9611, 1139.7881, 1143.5225, 1144.6351]}
+2026-12-22T05:43:04.012251+00:00 {'id': 'A01-034', 'prompt': 512, 'config': 'threads4', 'mean': 1143.357, 'sd': 6.5041927938830915, 'delta': 2249.0, 'samples': [1154.3193, 1140.8917, 1142.3931, 1142.2044, 1136.9765]}
+2026-12-22T05:43:19.731746+00:00 {'id': 'A01-035', 'prompt': 512, 'config': 'ub1024', 'mean': 1142.77128, 'sd': 4.507830502802863, 'delta': 2327.0, 'samples': [1150.3507, 1139.5937, 1143.2673, 1139.4572, 1141.1875]}
+2026-12-22T05:43:19.743767+00:00 (512, 'default')
+046 prelaunch sampler Unknown Error, retained. Resume via stage.py.
+046 second prelaunch Unknown Error. 2048 group cooldown 9s before 5s idle monitor.
+046 third prelaunch 13 zeros one unknown. For 2048 require >=5 valid utilization readings all <=20, last valid and memory <=256 throughout; retain missing utilization, never count as zero.
+2026-12-22T05:45:08.582185+00:00 {'id': 'A01-046', 'prompt': 2048, 'config': 'default', 'mean': 1392.8055200000001, 'sd': 9.74832646801492, 'delta': 2419.0, 'samples': [1405.9679, 1398.5516, 1392.5402, 1383.4783, 1383.4896]}
+2026-12-22T05:45:31.308298+00:00 {'id': 'A01-047', 'prompt': 2048, 'config': 'threads4', 'mean': 1380.80978, 'sd': 3.2585993589270172, 'delta': 2419.0, 'samples': [1382.2296, 1379.0014, 1385.165, 1381.1016, 1376.5513]}
+2026-12-22T05:45:54.181700+00:00 {'id': 'A01-048', 'prompt': 2048, 'config': 'ub1024', 'mean': 1384.6752999999999, 'sd': 15.828100862706158, 'delta': 2749.0, 'samples': [1405.5176, 1396.4983, 1380.727, 1370.3808, 1370.2528]}
+2026-12-22T05:45:54.192606+00:00 (2048, 'default')
