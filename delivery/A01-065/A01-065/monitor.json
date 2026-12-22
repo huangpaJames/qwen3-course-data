@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "nvidia-smi",
+    "--query-gpu=timestamp,memory.used,utilization.gpu,temperature.gpu,power.draw,pstate",
+    "-i",
+    "0",
+    "--format=csv,noheader,nounits",
+    "-lms",
+    "200"
+  ],
+  "idle": 22,
+  "power": {
+    "ac": true,
+    "scheme": "Performance"
+  }
+}

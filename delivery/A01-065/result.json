@@ -1,0 +1,68 @@
+{
+  "choice": "default",
+  "reason": "no eligible ratio >= 1.01",
+  "rows": [
+    {
+      "id": "A01-065",
+      "config": "default",
+      "ms": 1146.02794,
+      "samples": [
+        1159.3577,
+        1144.148,
+        1143.7527,
+        1142.3163,
+        1140.565
+      ],
+      "sd": 7.58309597150136,
+      "mib": 2249.0,
+      "params": {
+        "n_threads": 14,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_gpu_layers": -1,
+        "flash_attn": -1
+      }
+    },
+    {
+      "id": "A01-066",
+      "config": "threads4",
+      "ms": 1141.3355,
+      "samples": [
+        1156.5963,
+        1141.05,
+        1135.4334,
+        1137.0245,
+        1136.5733
+      ],
+      "sd": 8.790215883867686,
+      "mib": 2249.0,
+      "params": {
+        "n_threads": 4,
+        "n_batch": 2048,
+        "n_ubatch": 512,
+        "n_gpu_layers": -1,
+        "flash_attn": -1
+      }
+    }
+  ],
+  "paired": false,
+  "cwd": "m3-local/weights",
+  "argv": [
+    "official-b13361-cu124/verified/llama-bench.exe",
+    "-m",
+    "q8.gguf",
+    "-p",
+    "0",
+    "-n",
+    "0",
+    "-pg",
+    "512,128",
+    "-r",
+    "5",
+    "-o",
+    "json",
+    "-v"
+  ],
+  "quality": "A supplement Civil Code, pending team acceptance",
+  "plan_sha256": "fe2cccd59a15b6d2f8b84c5b3dbb099a22902c3668201c3a370625ec9ac125fe"
+}
